@@ -18,6 +18,7 @@
 #include <CL/cl.h>
 #include "harness/errorHelpers.h"
 #include "harness/compat.h"
+#include "harness/parseParameters.h"
 #include "harness/testHarness.h"
 
 #if !defined(_WIN32)
@@ -28,6 +29,13 @@
 
 REGISTER_TEST(device_and_host_timers)
 {
+    if (gSimtixMode)
+    {
+        log_info("Skipping device_and_host_timers: simulated time advances "
+                 "independently of host time.\n");
+        return TEST_SKIPPED_ITSELF;
+    }
+
     int errors = 0;
     cl_int result = CL_SUCCESS;
     cl_ulong deviceStartTime, deviceEndTime, deviceTimeDiff;
