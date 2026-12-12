@@ -15,11 +15,14 @@
 // limitations under the License.
 
 #include <regex>
+#include "harness/parseParameters.h"
 #include "harness/testHarness.h"
 #include "harness/deviceInfo.h"
 
 REGISTER_TEST_VERSION(conformance_version, Version(3, 0))
 {
+    if (gSimtixMode) return TEST_SKIPPED_ITSELF;
+
     std::string version_string{ get_device_info_string(
         device, CL_DEVICE_LATEST_CONFORMANCE_VERSION_PASSED) };
 
